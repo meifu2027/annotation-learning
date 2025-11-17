@@ -1,0 +1,144 @@
+[
+  {
+    "id": "springbootapplication",
+    "name": "@SpringBootApplication",
+    "qualifiedName": "org.springframework.boot.autoconfigure.SpringBootApplication",
+    "package": "org.springframework.boot.autoconfigure",
+    "category": "Spring Boot",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "组合注解，开启自动配置、组件扫描与配置支持，通常用于应用主类。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class DemoApplication {\n  public static void main(String[] args){\n    SpringApplication.run(DemoApplication.class, args);\n  }\n}","explanation":"主类上使用 @SpringBootApplication 启动应用。"}
+    ],
+    "tags": ["boot","config"]
+  },
+  {
+    "id": "configurationproperties",
+    "name": "@ConfigurationProperties",
+    "qualifiedName": "org.springframework.boot.context.properties.ConfigurationProperties",
+    "package": "org.springframework.boot.context.properties",
+    "category": "Spring Boot",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "将配置属性映射到对象字段，常与 @EnableConfigurationProperties 或自动配置配合使用。",
+    "properties": [
+      {"name":"prefix","type":"String","default":"","description":"属性前缀，用于绑定配置。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.boot.context.properties.ConfigurationProperties;\nimport org.springframework.stereotype.Component;\n\n@Component\n@ConfigurationProperties(prefix = \"app\")\npublic class AppProps {\n  private String name;\n  private int timeout;\n  // getters/setters\n}","explanation":"将 app.name、app.timeout 等配置绑定到对象。"}
+    ],
+    "tags": ["boot","properties"]
+  },
+  {
+    "id": "conditionalonproperty",
+    "name": "@ConditionalOnProperty",
+    "qualifiedName": "org.springframework.boot.autoconfigure.condition.ConditionalOnProperty",
+    "package": "org.springframework.boot.autoconfigure.condition",
+    "category": "Spring Boot",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "按配置属性条件化装配。",
+    "properties": [
+      {"name":"prefix","type":"String","default":"","description":"前缀。"},
+      {"name":"name","type":"String","default":"","description":"属性名。"},
+      {"name":"havingValue","type":"String","default":"","description":"期望值。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.context.annotation.*;\n\n@Configuration\npublic class Cfg {\n  @Bean\n  @ConditionalOnProperty(prefix=\"feature\", name=\"enabled\", havingValue=\"true\")\n  public String feature(){\n    return \"on\";\n  }\n}","explanation":"属性驱动装配。"}
+    ],
+    "tags": ["boot","condition"]
+  },
+  {
+    "id": "conditionalonclass",
+    "name": "@ConditionalOnClass",
+    "qualifiedName": "org.springframework.boot.autoconfigure.condition.ConditionalOnClass",
+    "package": "org.springframework.boot.autoconfigure.condition",
+    "category": "Spring Boot",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "当类存在时装配。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.context.annotation.*;\n\n@Configuration\npublic class Cfg {\n  @Bean\n  @ConditionalOnClass(name=\"java.sql.Driver\")\n  public String jdbc(){\n    return \"ok\";\n  }\n}","explanation":"按类条件。"}
+    ],
+    "tags": ["boot","condition"]
+  },
+  {
+    "id": "conditionalonmissingbean",
+    "name": "@ConditionalOnMissingBean",
+    "qualifiedName": "org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean",
+    "package": "org.springframework.boot.autoconfigure.condition",
+    "category": "Spring Boot",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "当容器缺少指定 Bean 时装配。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.context.annotation.*;\n\n@Configuration\npublic class Cfg {\n  @Bean\n  @ConditionalOnMissingBean(name=\"format\")\n  public java.text.SimpleDateFormat fmt(){\n    return new java.text.SimpleDateFormat(\"yyyy-MM-dd\");\n  }\n}","explanation":"缺失时提供默认。"}
+    ],
+    "tags": ["boot","condition"]
+  },
+  {
+    "id": "enableconfigurationproperties",
+    "name": "@EnableConfigurationProperties",
+    "qualifiedName": "org.springframework.boot.context.properties.EnableConfigurationProperties",
+    "package": "org.springframework.boot.context.properties",
+    "category": "Spring Boot",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "启用 @ConfigurationProperties 绑定。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.boot.context.properties.*;\nimport org.springframework.context.annotation.*;\n\n@Configuration\n@EnableConfigurationProperties(AppProps.class)\npublic class PropsCfg {\n}\n","explanation":"开启属性绑定。"}
+    ],
+    "tags": ["boot","properties"]
+  },
+  {
+    "id": "configurationpropertiesscan",
+    "name": "@ConfigurationPropertiesScan",
+    "qualifiedName": "org.springframework.boot.context.properties.ConfigurationPropertiesScan",
+    "package": "org.springframework.boot.context.properties",
+    "category": "Spring Boot",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "自动扫描并注册 @ConfigurationProperties 类型。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.boot.context.properties.ConfigurationPropertiesScan;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\n@ConfigurationPropertiesScan\npublic class DemoApp {\n}\n","explanation":"无需显式 @EnableConfigurationProperties。"}
+    ],
+    "tags": ["boot","properties"]
+  },
+  {
+    "id": "springbootconfiguration",
+    "name": "@SpringBootConfiguration",
+    "qualifiedName": "org.springframework.boot.SpringBootConfiguration",
+    "package": "org.springframework.boot",
+    "category": "Spring Boot",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明 Spring Boot 配置类（带有 @Configuration 语义）。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.boot.SpringBootConfiguration;\nimport org.springframework.context.annotation.Bean;\n\n@SpringBootConfiguration\npublic class BootCfg {\n  @Bean\n  String name(){\n    return \"demo\";\n  }\n}\n","explanation":"作为配置入口。"}
+    ],
+    "tags": ["boot","config"]
+  }
+]

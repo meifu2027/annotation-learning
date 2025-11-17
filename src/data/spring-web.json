@@ -1,0 +1,324 @@
+[
+  {
+    "id": "restcontroller",
+    "name": "@RestController",
+    "qualifiedName": "org.springframework.web.bind.annotation.RestController",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "组合注解，等价于 @Controller + @ResponseBody。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.RestController;\nimport org.springframework.web.bind.annotation.GetMapping;\n\n@RestController\npublic class HelloController {\n  @GetMapping(\"/hello\")\n  public String hello(){\n    return \"Hello\";\n  }\n}","explanation":"定义一个返回字符串的 REST 控制器。"}
+    ],
+    "tags": ["web","controller"]
+  },
+  {
+    "id": "controller",
+    "name": "@Controller",
+    "qualifiedName": "org.springframework.stereotype.Controller",
+    "package": "org.springframework.stereotype",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "标记 MVC 控制器，通常与 @RequestMapping 配合使用。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.stereotype.Controller;\nimport org.springframework.web.bind.annotation.RequestMapping;\n\n@Controller\npublic class PageController {\n  @RequestMapping(\"/home\")\n  public String home(){\n    return \"home\";\n  }\n}","explanation":"使用模板名称返回视图。"}
+    ],
+    "tags": ["web","controller"]
+  },
+  {
+    "id": "requestmapping",
+    "name": "@RequestMapping",
+    "qualifiedName": "org.springframework.web.bind.annotation.RequestMapping",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明请求路径与方法，常作为类或方法级映射。",
+    "properties": [
+      {"name":"path","type":"String[]","default":"","description":"路径映射。"},
+      {"name":"method","type":"RequestMethod[]","default":"","description":"HTTP 方法。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\n\n@RestController\n@RequestMapping(\"/api\")\npublic class ApiController {\n  @RequestMapping(path=\"/ping\", method=RequestMethod.GET)\n  public String ping(){\n    return \"pong\";\n  }\n}","explanation":"类级与方法级映射结合。"}
+    ],
+    "tags": ["web","mapping"]
+  },
+  {
+    "id": "getmapping",
+    "name": "@GetMapping",
+    "qualifiedName": "org.springframework.web.bind.annotation.GetMapping",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "快捷 GET 方法映射。",
+    "properties": [
+      {"name":"value","type":"String[]","default":"","description":"路径。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class HelloApi {\n  @GetMapping(\"/hello/{name}\")\n  public String hello(@PathVariable String name){\n    return \"Hello \" + name;\n  }\n}","explanation":"定义 GET 接口。"}
+    ],
+    "tags": ["web","mapping"]
+  },
+  {
+    "id": "postmapping",
+    "name": "@PostMapping",
+    "qualifiedName": "org.springframework.web.bind.annotation.PostMapping",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "快捷 POST 方法映射。",
+    "properties": [
+      {"name":"value","type":"String[]","default":"","description":"路径。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class Api {\n  @PostMapping(\"/items\")\n  public String create(){\n    return \"created\";\n  }\n}","explanation":"定义 POST 接口。"}
+    ],
+    "tags": ["web","mapping"]
+  },
+  {
+    "id": "putmapping",
+    "name": "@PutMapping",
+    "qualifiedName": "org.springframework.web.bind.annotation.PutMapping",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "快捷 PUT 方法映射。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class Api {\n  @PutMapping(\"/items/{id}\")\n  public String update(@PathVariable Long id){\n    return id.toString();\n  }\n}","explanation":"定义 PUT 接口。"}
+    ],
+    "tags": ["web","mapping"]
+  },
+  {
+    "id": "deletemapping",
+    "name": "@DeleteMapping",
+    "qualifiedName": "org.springframework.web.bind.annotation.DeleteMapping",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "快捷 DELETE 方法映射。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class Api {\n  @DeleteMapping(\"/items/{id}\")\n  public String del(@PathVariable Long id){\n    return \"ok\";\n  }\n}","explanation":"定义 DELETE 接口。"}
+    ],
+    "tags": ["web","mapping"]
+  },
+  {
+    "id": "pathvariable",
+    "name": "@PathVariable",
+    "qualifiedName": "org.springframework.web.bind.annotation.PathVariable",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "绑定 URL 路径中的变量到方法参数。",
+    "properties": [
+      {"name":"value","type":"String","default":"","description":"变量名。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class UserApi {\n  @GetMapping(\"/users/{id}\")\n  public String byId(@PathVariable(\"id\") Long id){\n    return id.toString();\n  }\n}","explanation":"从路径提取参数。"}
+    ],
+    "tags": ["web","param"]
+  },
+  {
+    "id": "requestparam",
+    "name": "@RequestParam",
+    "qualifiedName": "org.springframework.web.bind.annotation.RequestParam",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "绑定请求参数到方法参数。",
+    "properties": [
+      {"name":"value","type":"String","default":"","description":"参数名。"},
+      {"name":"required","type":"boolean","default":"true","description":"是否必须。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class Api {\n  @GetMapping(\"/search\")\n  public String q(@RequestParam(required=false) String q){\n    return String.valueOf(q);\n  }\n}","explanation":"绑定查询参数。"}
+    ],
+    "tags": ["web","param"]
+  },
+  {
+    "id": "requestheader",
+    "name": "@RequestHeader",
+    "qualifiedName": "org.springframework.web.bind.annotation.RequestHeader",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "绑定请求头到方法参数。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class Api {\n  @GetMapping(\"/ua\")\n  public String ua(@RequestHeader(\"User-Agent\") String ua){\n    return ua;\n  }\n}","explanation":"绑定请求头。"}
+    ],
+    "tags": ["web","param"]
+  },
+  {
+    "id": "requestbody",
+    "name": "@RequestBody",
+    "qualifiedName": "org.springframework.web.bind.annotation.RequestBody",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "将请求体 JSON 反序列化并绑定到参数。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\n\nclass UserDto {\n  public String name;\n}\n\n@RestController\npublic class UserApi {\n  @PostMapping(\"/users\")\n  public String create(@RequestBody UserDto dto){\n    return dto.name;\n  }\n}","explanation":"绑定请求体到对象。"}
+    ],
+    "tags": ["web","param"]
+  },
+  {
+    "id": "responsestatus",
+    "name": "@ResponseStatus",
+    "qualifiedName": "org.springframework.web.bind.annotation.ResponseStatus",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明响应状态码。",
+    "properties": [
+      {"name":"value","type":"HttpStatus","default":"","description":"HTTP 状态。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\nimport org.springframework.http.HttpStatus;\n\n@RestController\npublic class Api {\n  @ResponseStatus(HttpStatus.CREATED)\n  @PostMapping(\"/items\")\n  public void create(){\n  }\n}","explanation":"设置 201。"}
+    ],
+    "tags": ["web","response"]
+  },
+  {
+    "id": "controlleradvice",
+    "name": "@ControllerAdvice",
+    "qualifiedName": "org.springframework.web.bind.annotation.ControllerAdvice",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "全局控制器增强，通常用于异常处理。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\n\n@ControllerAdvice\npublic class GlobalAdvice {\n  @ExceptionHandler(Exception.class)\n  @ResponseBody\n  public String handle(Exception e){\n    return \"error\";\n  }\n}","explanation":"全局异常处理。"}
+    ],
+    "tags": ["web","advice"]
+  },
+  {
+    "id": "exceptionhandler",
+    "name": "@ExceptionHandler",
+    "qualifiedName": "org.springframework.web.bind.annotation.ExceptionHandler",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明异常处理方法。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class Api {\n  @GetMapping(\"/err\")\n  public String err(){\n    throw new RuntimeException();\n  }\n\n  @ExceptionHandler(RuntimeException.class)\n  public String h(){\n    return \"handled\";\n  }\n}","explanation":"方法级异常处理。"}
+    ],
+    "tags": ["web","advice"]
+  },
+  {
+    "id": "responsebody",
+    "name": "@ResponseBody",
+    "qualifiedName": "org.springframework.web.bind.annotation.ResponseBody",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "返回值直接写入响应体。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\n\n@Controller\n@ResponseBody\npublic class Api {\n  @GetMapping(\"/plain\")\n  public String plain(){\n    return \"ok\";\n  }\n}","explanation":"等价于 @RestController 的响应行为。"}
+    ],
+    "tags": ["web","response"]
+  },
+  {
+    "id": "crossorigin",
+    "name": "@CrossOrigin",
+    "qualifiedName": "org.springframework.web.bind.annotation.CrossOrigin",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "启用跨域访问控制。",
+    "properties": [
+      {"name":"origins","type":"String[]","default":"*","description":"允许的域。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\n\n@RestController\n@CrossOrigin(origins=\"https://example.com\")\npublic class CorsApi {\n  @GetMapping(\"/data\")\n  public String data(){\n    return \"ok\";\n  }\n}\n","explanation":"允许来自 example.com 的请求。"}
+    ],
+    "tags": ["web","cors"]
+  },
+  {
+    "id": "requestpart",
+    "name": "@RequestPart",
+    "qualifiedName": "org.springframework.web.bind.annotation.RequestPart",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "绑定 multipart/form-data 的某个部分。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\nimport org.springframework.web.multipart.MultipartFile;\n\n@RestController\npublic class UploadApi {\n  @PostMapping(\"/upload\")\n  public String up(@RequestPart(\"file\") MultipartFile file){\n    return String.valueOf(file.getSize());\n  }\n}\n","explanation":"上传文件绑定。"}
+    ],
+    "tags": ["web","param"]
+  },
+  {
+    "id": "cookievalue",
+    "name": "@CookieValue",
+    "qualifiedName": "org.springframework.web.bind.annotation.CookieValue",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "绑定 Cookie 值到方法参数。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class CookieApi {\n  @GetMapping(\"/me\")\n  public String me(@CookieValue(\"sid\") String sid){\n    return sid;\n  }\n}\n","explanation":"从 Cookie 读取 sid。"}
+    ],
+    "tags": ["web","param"]
+  }
+]

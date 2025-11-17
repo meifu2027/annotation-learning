@@ -1,0 +1,1298 @@
+[
+  {
+    "id": "springbootapplication",
+    "name": "@SpringBootApplication",
+    "qualifiedName": "org.springframework.boot.autoconfigure.SpringBootApplication",
+    "package": "org.springframework.boot.autoconfigure",
+    "category": "Spring Boot",
+    "docUrl": "https://docs.spring.io/spring-boot/docs/current/api/org/springframework/boot/autoconfigure/SpringBootApplication.html",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "组合注解，开启自动配置、组件扫描与配置支持，通常用于应用主类。",
+    "properties": [],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class DemoApplication {\n  public static void main(String[] args) {\n    SpringApplication.run(DemoApplication.class, args);\n  }\n}",
+        "explanation": "主类上使用 @SpringBootApplication 启动应用。"
+      }
+    ],
+    "tags": ["boot", "config"]
+  },
+  {
+    "id": "restcontroller",
+    "name": "@RestController",
+    "qualifiedName": "org.springframework.web.bind.annotation.RestController",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "docUrl": "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/bind/annotation/RestController.html",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "组合注解，等价于 @Controller + @ResponseBody。",
+    "properties": [],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import org.springframework.web.bind.annotation.RestController;\nimport org.springframework.web.bind.annotation.GetMapping;\n\n@RestController\npublic class HelloController {\n  @GetMapping(\"/hello\")\n  public String hello() { return \"Hello\"; }\n}",
+        "explanation": "定义一个返回字符串的 REST 控制器。"
+      }
+    ],
+    "tags": ["web", "controller"]
+  },
+  {
+    "id": "configurationproperties",
+    "name": "@ConfigurationProperties",
+    "qualifiedName": "org.springframework.boot.context.properties.ConfigurationProperties",
+    "package": "org.springframework.boot.context.properties",
+    "category": "Spring Boot",
+    "docUrl": "https://docs.spring.io/spring-boot/docs/current/api/org/springframework/boot/context/properties/ConfigurationProperties.html",
+    "retention": "RUNTIME",
+    "targets": ["TYPE", "METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "将配置属性映射到对象字段，常与 @EnableConfigurationProperties 或自动配置配合使用。",
+    "properties": [
+      {"name": "prefix", "type": "String", "default": "", "description": "属性前缀，用于绑定配置。"}
+    ],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import org.springframework.boot.context.properties.ConfigurationProperties;\nimport org.springframework.stereotype.Component;\n\n@Component\n@ConfigurationProperties(prefix = \"app\")\npublic class AppProps {\n  private String name;\n  private int timeout;\n  // getter/setter 省略\n}",
+        "explanation": "将 app.name、app.timeout 等配置绑定到对象。"
+      }
+    ],
+    "tags": ["boot", "properties"]
+  },
+  {
+    "id": "controller",
+    "name": "@Controller",
+    "qualifiedName": "org.springframework.stereotype.Controller",
+    "package": "org.springframework.stereotype",
+    "category": "Spring Web",
+    "docUrl": "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/stereotype/Controller.html",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "标记 MVC 控制器，通常与 @RequestMapping 配合使用。",
+    "properties": [],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import org.springframework.stereotype.Controller;\nimport org.springframework.web.bind.annotation.RequestMapping;\n\n@Controller\npublic class PageController {\n  @RequestMapping(\"/home\")\n  public String home() { return \"home\"; }\n}",
+        "explanation": "使用模板名称返回视图。"
+      }
+    ],
+    "tags": ["web", "controller"]
+  },
+  {
+    "id": "requestmapping",
+    "name": "@RequestMapping",
+    "qualifiedName": "org.springframework.web.bind.annotation.RequestMapping",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "docUrl": "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/bind/annotation/RequestMapping.html",
+    "retention": "RUNTIME",
+    "targets": ["TYPE", "METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明请求路径与方法，常作为类或方法级映射。",
+    "properties": [
+      {"name": "path", "type": "String[]", "default": "", "description": "路径映射。"},
+      {"name": "method", "type": "RequestMethod[]", "default": "", "description": "HTTP 方法。"}
+    ],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import org.springframework.web.bind.annotation.*;\n\n@RestController\n@RequestMapping(\"/api\")\npublic class ApiController {\n  @RequestMapping(path=\"/ping\", method=RequestMethod.GET)\n  public String ping() { return \"pong\"; }\n}",
+        "explanation": "类级与方法级映射结合。"
+      }
+    ],
+    "tags": ["web", "mapping"]
+  },
+  {
+    "id": "getmapping",
+    "name": "@GetMapping",
+    "qualifiedName": "org.springframework.web.bind.annotation.GetMapping",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "docUrl": "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/bind/annotation/GetMapping.html",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "快捷 GET 方法映射。",
+    "properties": [
+      {"name": "value", "type": "String[]", "default": "", "description": "路径。"}
+    ],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class HelloApi {\n  @GetMapping(\"/hello/{name}\")\n  public String hello(@PathVariable String name) { return \"Hello \" + name; }\n}",
+        "explanation": "定义 GET 接口。"
+      }
+    ],
+    "tags": ["web", "mapping"]
+  },
+  {
+    "id": "pathvariable",
+    "name": "@PathVariable",
+    "qualifiedName": "org.springframework.web.bind.annotation.PathVariable",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "docUrl": "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/bind/annotation/PathVariable.html",
+    "retention": "RUNTIME",
+    "targets": ["PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "绑定 URL 路径中的变量到方法参数。",
+    "properties": [
+      {"name": "value", "type": "String", "default": "", "description": "变量名。"}
+    ],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class UserApi {\n  @GetMapping(\"/users/{id}\")\n  public String byId(@PathVariable(\"id\") Long id) { return id.toString(); }\n}",
+        "explanation": "从路径提取参数。"
+      }
+    ],
+    "tags": ["web", "param"]
+  },
+  {
+    "id": "requestbody",
+    "name": "@RequestBody",
+    "qualifiedName": "org.springframework.web.bind.annotation.RequestBody",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "docUrl": "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/bind/annotation/RequestBody.html",
+    "retention": "RUNTIME",
+    "targets": ["PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "将请求体 JSON 反序列化并绑定到参数。",
+    "properties": [],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import org.springframework.web.bind.annotation.*;\n\nclass UserDto { public String name; }\n\n@RestController\npublic class UserApi {\n  @PostMapping(\"/users\")\n  public String create(@RequestBody UserDto dto) { return dto.name; }\n}",
+        "explanation": "绑定请求体到对象。"
+      }
+    ],
+    "tags": ["web", "param"]
+  },
+  {
+    "id": "component",
+    "name": "@Component",
+    "qualifiedName": "org.springframework.stereotype.Component",
+    "package": "org.springframework.stereotype",
+    "category": "Spring Core",
+    "docUrl": "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/stereotype/Component.html",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "泛化的组件标识，被容器扫描并注册。",
+    "properties": [],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import org.springframework.stereotype.Component;\n\n@Component\npublic class MailSender {\n  public void send(String to) {}\n}",
+        "explanation": "定义一个可注入的组件。"
+      }
+    ],
+    "tags": ["core", "stereotype"]
+  },
+  {
+    "id": "configuration",
+    "name": "@Configuration",
+    "qualifiedName": "org.springframework.context.annotation.Configuration",
+    "package": "org.springframework.context.annotation",
+    "category": "Spring Core",
+    "docUrl": "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/context/annotation/Configuration.html",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明配置类，包含 @Bean 方法。",
+    "properties": [],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import org.springframework.context.annotation.*;\n\n@Configuration\npublic class AppConfig {\n  @Bean\n  public String appName() { return \"demo\"; }\n}",
+        "explanation": "配置类中定义 Bean。"
+      }
+    ],
+    "tags": ["core", "config"]
+  },
+  {
+    "id": "bean",
+    "name": "@Bean",
+    "qualifiedName": "org.springframework.context.annotation.Bean",
+    "package": "org.springframework.context.annotation",
+    "category": "Spring Core",
+    "docUrl": "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/context/annotation/Bean.html",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "在配置类中声明一个 Bean。",
+    "properties": [
+      {"name": "name", "type": "String[]", "default": "", "description": "Bean 名称。"}
+    ],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import org.springframework.context.annotation.*;\n\n@Configuration\npublic class AppConfig {\n  @Bean(name=\"format\")\n  public java.text.SimpleDateFormat fmt() { return new java.text.SimpleDateFormat(\"yyyy-MM-dd\"); }\n}",
+        "explanation": "通过 @Bean 注册工厂方法返回的对象。"
+      }
+    ],
+    "tags": ["core", "bean"]
+  },
+  {
+    "id": "autowired",
+    "name": "@Autowired",
+    "qualifiedName": "org.springframework.beans.factory.annotation.Autowired",
+    "package": "org.springframework.beans.factory.annotation",
+    "category": "Spring Core",
+    "docUrl": "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/beans/factory/annotation/Autowired.html",
+    "retention": "RUNTIME",
+    "targets": ["FIELD", "METHOD", "CONSTRUCTOR"],
+    "documented": true,
+    "inherited": false,
+    "description": "按类型自动注入依赖，可用于字段、方法或构造器。",
+    "properties": [
+      {"name": "required", "type": "boolean", "default": "true", "description": "是否必须注入。"}
+    ],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.stereotype.Service;\n\n@Service\npublic class UserService {\n  @Autowired\n  private MailSender mailSender;\n}",
+        "explanation": "字段注入示例，建议实际项目使用构造器注入。"
+      }
+    ],
+    "tags": ["core", "di"]
+  },
+  {
+    "id": "transactional",
+    "name": "@Transactional",
+    "qualifiedName": "org.springframework.transaction.annotation.Transactional",
+    "package": "org.springframework.transaction.annotation",
+    "category": "Data",
+    "docUrl": "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/annotation/Transactional.html",
+    "retention": "RUNTIME",
+    "targets": ["TYPE", "METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明事务边界，支持传播行为与隔离级别配置。",
+    "properties": [
+      {"name": "readOnly", "type": "boolean", "default": "false", "description": "是否只读事务。"}
+    ],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import org.springframework.transaction.annotation.Transactional;\n\npublic class OrderService {\n  @Transactional(readOnly = true)\n  public String find() { return \"ok\"; }\n}",
+        "explanation": "方法级事务配置。"
+      }
+    ],
+    "tags": ["data", "tx"]
+  },
+  {
+    "id": "postmapping",
+    "name": "@PostMapping",
+    "qualifiedName": "org.springframework.web.bind.annotation.PostMapping",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "快捷 POST 方法映射。",
+    "properties": [
+      {"name": "value", "type": "String[]", "default": "", "description": "路径。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class Api {\n  @PostMapping(\"/items\")\n  public String create() { return \"created\"; }\n}","explanation": "定义 POST 接口。"}
+    ],
+    "tags": ["web","mapping"]
+  },
+  {
+    "id": "putmapping",
+    "name": "@PutMapping",
+    "qualifiedName": "org.springframework.web.bind.annotation.PutMapping",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "快捷 PUT 方法映射。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class Api {\n  @PutMapping(\"/items/{id}\")\n  public String update(@PathVariable Long id) { return id.toString(); }\n}","explanation": "定义 PUT 接口。"}
+    ],
+    "tags": ["web","mapping"]
+  },
+  {
+    "id": "deletemapping",
+    "name": "@DeleteMapping",
+    "qualifiedName": "org.springframework.web.bind.annotation.DeleteMapping",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "快捷 DELETE 方法映射。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class Api {\n  @DeleteMapping(\"/items/{id}\")\n  public String del(@PathVariable Long id) { return \"ok\"; }\n}","explanation": "定义 DELETE 接口。"}
+    ],
+    "tags": ["web","mapping"]
+  },
+  {
+    "id": "requestparam",
+    "name": "@RequestParam",
+    "qualifiedName": "org.springframework.web.bind.annotation.RequestParam",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "绑定请求参数到方法参数。",
+    "properties": [
+      {"name": "value", "type": "String", "default": "", "description": "参数名。"},
+      {"name": "required", "type": "boolean", "default": "true", "description": "是否必须。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class Api {\n  @GetMapping(\"/search\")\n  public String q(@RequestParam(required=false) String q) { return String.valueOf(q); }\n}","explanation": "绑定查询参数。"}
+    ],
+    "tags": ["web","param"]
+  },
+  {
+    "id": "requestheader",
+    "name": "@RequestHeader",
+    "qualifiedName": "org.springframework.web.bind.annotation.RequestHeader",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "绑定请求头到方法参数。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class Api {\n  @GetMapping(\"/ua\")\n  public String ua(@RequestHeader(\"User-Agent\") String ua) { return ua; }\n}","explanation": "绑定请求头。"}
+    ],
+    "tags": ["web","param"]
+  },
+  {
+    "id": "responsestatus",
+    "name": "@ResponseStatus",
+    "qualifiedName": "org.springframework.web.bind.annotation.ResponseStatus",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明响应状态码。",
+    "properties": [
+      {"name": "value", "type": "HttpStatus", "default": "", "description": "HTTP 状态。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import org.springframework.web.bind.annotation.*;\nimport org.springframework.http.HttpStatus;\n\n@RestController\npublic class Api {\n  @ResponseStatus(HttpStatus.CREATED)\n  @PostMapping(\"/items\")\n  public void create() {}\n}","explanation": "设置 201。"}
+    ],
+    "tags": ["web","response"]
+  },
+  {
+    "id": "controlleradvice",
+    "name": "@ControllerAdvice",
+    "qualifiedName": "org.springframework.web.bind.annotation.ControllerAdvice",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "全局控制器增强，通常用于异常处理。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.springframework.web.bind.annotation.*;\n\n@ControllerAdvice\npublic class GlobalAdvice {\n  @ExceptionHandler(Exception.class)\n  @ResponseBody\n  public String handle(Exception e) { return \"error\"; }\n}","explanation": "全局异常处理。"}
+    ],
+    "tags": ["web","advice"]
+  },
+  {
+    "id": "exceptionhandler",
+    "name": "@ExceptionHandler",
+    "qualifiedName": "org.springframework.web.bind.annotation.ExceptionHandler",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明异常处理方法。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class Api {\n  @GetMapping(\"/err\")\n  public String err() { throw new RuntimeException(); }\n  @ExceptionHandler(RuntimeException.class)\n  public String h() { return \"handled\"; }\n}","explanation": "方法级异常处理。"}
+    ],
+    "tags": ["web","advice"]
+  },
+  {
+    "id": "responsebody",
+    "name": "@ResponseBody",
+    "qualifiedName": "org.springframework.web.bind.annotation.ResponseBody",
+    "package": "org.springframework.web.bind.annotation",
+    "category": "Spring Web",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "返回值直接写入响应体。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.springframework.web.bind.annotation.*;\n\n@Controller\n@ResponseBody\npublic class Api {\n  @GetMapping(\"/plain\")\n  public String plain() { return \"ok\"; }\n}","explanation": "等价于 @RestController 的响应行为。"}
+    ],
+    "tags": ["web","response"]
+  },
+  {
+    "id": "service",
+    "name": "@Service",
+    "qualifiedName": "org.springframework.stereotype.Service",
+    "package": "org.springframework.stereotype",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "服务层组件标识。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.springframework.stereotype.Service;\n\n@Service\npublic class CalcService {\n  public int add(int a,int b){ return a+b; }\n}","explanation": "声明服务组件。"}
+    ],
+    "tags": ["core","stereotype"]
+  },
+  {
+    "id": "repository",
+    "name": "@Repository",
+    "qualifiedName": "org.springframework.stereotype.Repository",
+    "package": "org.springframework.stereotype",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "持久层组件标识，并转换底层异常为 Spring 一致异常。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.springframework.stereotype.Repository;\n\n@Repository\npublic class UserRepository {\n}","explanation": "声明仓储组件。"}
+    ],
+    "tags": ["core","stereotype"]
+  },
+  {
+    "id": "qualifier",
+    "name": "@Qualifier",
+    "qualifiedName": "org.springframework.beans.factory.annotation.Qualifier",
+    "package": "org.springframework.beans.factory.annotation",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","PARAMETER","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "在多 Bean 情况下按名称限定注入。",
+    "properties": [
+      {"name": "value", "type": "String", "default": "", "description": "Bean 名称。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import org.springframework.beans.factory.annotation.*;\n\npublic class NotifyService {\n  @Autowired\n  public NotifyService(@Qualifier(\"mailSender\") MailSender sender) {}\n}","explanation": "限定注入 Bean。"}
+    ],
+    "tags": ["core","di"]
+  },
+  {
+    "id": "primary",
+    "name": "@Primary",
+    "qualifiedName": "org.springframework.context.annotation.Primary",
+    "package": "org.springframework.context.annotation",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "设定首选 Bean，当存在多个候选时优先注入。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.springframework.context.annotation.*;\n\n@Configuration\npublic class Cfg {\n  @Bean\n  @Primary\n  public MailSender fast() { return new MailSender(); }\n}","explanation": "首选 Bean。"}
+    ],
+    "tags": ["core","bean"]
+  },
+  {
+    "id": "lazy",
+    "name": "@Lazy",
+    "qualifiedName": "org.springframework.context.annotation.Lazy",
+    "package": "org.springframework.context.annotation",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "延迟初始化 Bean。",
+    "properties": [
+      {"name": "value", "type": "boolean", "default": "true", "description": "是否懒加载。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import org.springframework.context.annotation.*;\n\n@Configuration\npublic class Cfg {\n  @Bean\n  @Lazy\n  public MailSender slow() { return new MailSender(); }\n}","explanation": "懒加载示例。"}
+    ],
+    "tags": ["core","bean"]
+  },
+  {
+    "id": "value",
+    "name": "@Value",
+    "qualifiedName": "org.springframework.beans.factory.annotation.Value",
+    "package": "org.springframework.beans.factory.annotation",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","PARAMETER","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "注入配置或表达式的值。",
+    "properties": [
+      {"name": "value", "type": "String", "default": "", "description": "SpEL 或占位符。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import org.springframework.beans.factory.annotation.Value;\nimport org.springframework.stereotype.Component;\n\n@Component\npublic class Banner {\n  @Value(\"${app.name:demo}\")\n  private String name;\n}","explanation": "读取配置值。"}
+    ],
+    "tags": ["core","config"]
+  },
+  {
+    "id": "entity",
+    "name": "@Entity",
+    "qualifiedName": "jakarta.persistence.Entity",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明 JPA 实体。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import jakarta.persistence.*;\n\n@Entity\npublic class User {\n  @Id Long id;\n}","explanation": "最小实体示例。"}
+    ],
+    "tags": ["jpa","entity"]
+  },
+  {
+    "id": "id",
+    "name": "@Id",
+    "qualifiedName": "jakarta.persistence.Id",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明主键字段。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import jakarta.persistence.*;\n\n@Entity\npublic class User {\n  @Id Long id;\n}","explanation": "主键声明。"}
+    ],
+    "tags": ["jpa","id"]
+  },
+  {
+    "id": "generatedvalue",
+    "name": "@GeneratedValue",
+    "qualifiedName": "jakarta.persistence.GeneratedValue",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "主键生成策略。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import jakarta.persistence.*;\n\n@Entity\npublic class User {\n  @Id @GeneratedValue Long id;\n}","explanation": "自增主键。"}
+    ],
+    "tags": ["jpa","id"]
+  },
+  {
+    "id": "column",
+    "name": "@Column",
+    "qualifiedName": "jakarta.persistence.Column",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "列定义。",
+    "properties": [
+      {"name": "name", "type": "String", "default": "", "description": "列名。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import jakarta.persistence.*;\n\n@Entity\npublic class User {\n  @Id Long id;\n  @Column(name=\"username\") String name;\n}","explanation": "定义列名。"}
+    ],
+    "tags": ["jpa","column"]
+  },
+  {
+    "id": "table",
+    "name": "@Table",
+    "qualifiedName": "jakarta.persistence.Table",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "表定义。",
+    "properties": [
+      {"name": "name", "type": "String", "default": "", "description": "表名。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import jakarta.persistence.*;\n\n@Entity\n@Table(name=\"users\")\npublic class User {\n  @Id Long id;\n}","explanation": "定义表名。"}
+    ],
+    "tags": ["jpa","table"]
+  },
+  {
+    "id": "manytoone",
+    "name": "@ManyToOne",
+    "qualifiedName": "jakarta.persistence.ManyToOne",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "多对一关系。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import jakarta.persistence.*;\n\n@Entity\npublic class Order {\n  @Id Long id;\n  @ManyToOne User user;\n}","explanation": "定义关系。"}
+    ],
+    "tags": ["jpa","relation"]
+  },
+  {
+    "id": "onetomany",
+    "name": "@OneToMany",
+    "qualifiedName": "jakarta.persistence.OneToMany",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "一对多关系。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import jakarta.persistence.*;\nimport java.util.*;\n\n@Entity\npublic class User {\n  @Id Long id;\n  @OneToMany List<Order> orders;\n}","explanation": "定义关系。"}
+    ],
+    "tags": ["jpa","relation"]
+  },
+  {
+    "id": "joincolumn",
+    "name": "@JoinColumn",
+    "qualifiedName": "jakarta.persistence.JoinColumn",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "外键列定义。",
+    "properties": [
+      {"name": "name", "type": "String", "default": "", "description": "列名。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import jakarta.persistence.*;\n\n@Entity\npublic class Order {\n  @Id Long id;\n  @ManyToOne @JoinColumn(name=\"user_id\") User user;\n}","explanation": "指定外键列。"}
+    ],
+    "tags": ["jpa","relation"]
+  },
+  {
+    "id": "embeddable",
+    "name": "@Embeddable",
+    "qualifiedName": "jakarta.persistence.Embeddable",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "可嵌入类型声明。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import jakarta.persistence.*;\n\n@Embeddable\npublic class Address { String city; }\n", "explanation": "嵌入值对象。"}
+    ],
+    "tags": ["jpa","embedded"]
+  },
+  {
+    "id": "embedded",
+    "name": "@Embedded",
+    "qualifiedName": "jakarta.persistence.Embedded",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "嵌入值对象字段。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import jakarta.persistence.*;\n\n@Entity\npublic class User {\n  @Id Long id;\n  @Embedded Address address;\n}","explanation": "嵌入对象。"}
+    ],
+    "tags": ["jpa","embedded"]
+  },
+  {
+    "id": "valid",
+    "name": "@Valid",
+    "qualifiedName": "jakarta.validation.Valid",
+    "package": "jakarta.validation",
+    "category": "Validation",
+    "retention": "RUNTIME",
+    "targets": ["PARAMETER","FIELD"],
+    "documented": true,
+    "inherited": false,
+    "description": "触发级联校验。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import jakarta.validation.Valid;\nimport org.springframework.web.bind.annotation.*;\n\nclass UserDto { public String name; }\n\n@RestController\npublic class Api {\n  @PostMapping(\"/users\")\n  public String create(@Valid @RequestBody UserDto dto) { return dto.name; }\n}","explanation": "请求体验证。"}
+    ],
+    "tags": ["validation"]
+  },
+  {
+    "id": "notnull",
+    "name": "@NotNull",
+    "qualifiedName": "jakarta.validation.constraints.NotNull",
+    "package": "jakarta.validation.constraints",
+    "category": "Validation",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "字段不可为 null。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import jakarta.validation.constraints.*;\n\npublic class UserDto { @NotNull String name; }", "explanation": "基本约束。"}
+    ],
+    "tags": ["validation"]
+  },
+  {
+    "id": "size",
+    "name": "@Size",
+    "qualifiedName": "jakarta.validation.constraints.Size",
+    "package": "jakarta.validation.constraints",
+    "category": "Validation",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "长度或大小范围。",
+    "properties": [
+      {"name": "min", "type": "int", "default": "0", "description": "最小值。"},
+      {"name": "max", "type": "int", "default": "2147483647", "description": "最大值。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import jakarta.validation.constraints.*;\n\npublic class UserDto { @Size(min=2,max=16) String name; }", "explanation": "字符串长度约束。"}
+    ],
+    "tags": ["validation"]
+  },
+  {
+    "id": "email",
+    "name": "@Email",
+    "qualifiedName": "jakarta.validation.constraints.Email",
+    "package": "jakarta.validation.constraints",
+    "category": "Validation",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "邮箱格式校验。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import jakarta.validation.constraints.*;\n\npublic class UserDto { @Email String email; }", "explanation": "邮箱格式。"}
+    ],
+    "tags": ["validation"]
+  },
+  {
+    "id": "min",
+    "name": "@Min",
+    "qualifiedName": "jakarta.validation.constraints.Min",
+    "package": "jakarta.validation.constraints",
+    "category": "Validation",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "最小值约束。",
+    "properties": [
+      {"name": "value", "type": "long", "default": "", "description": "最小值。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import jakarta.validation.constraints.*;\n\npublic class UserDto { @Min(18) int age; }", "explanation": "年龄约束。"}
+    ],
+    "tags": ["validation"]
+  },
+  {
+    "id": "max",
+    "name": "@Max",
+    "qualifiedName": "jakarta.validation.constraints.Max",
+    "package": "jakarta.validation.constraints",
+    "category": "Validation",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "最大值约束。",
+    "properties": [
+      {"name": "value", "type": "long", "default": "", "description": "最大值。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import jakarta.validation.constraints.*;\n\npublic class UserDto { @Max(100) int percent; }", "explanation": "百分比范围。"}
+    ],
+    "tags": ["validation"]
+  },
+  {
+    "id": "pattern",
+    "name": "@Pattern",
+    "qualifiedName": "jakarta.validation.constraints.Pattern",
+    "package": "jakarta.validation.constraints",
+    "category": "Validation",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "正则模式约束。",
+    "properties": [
+      {"name": "regexp", "type": "String", "default": "", "description": "正则表达式。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import jakarta.validation.constraints.*;\n\npublic class UserDto { @Pattern(regexp=\"[a-z0-9_]+\") String username; }", "explanation": "用户名格式。"}
+    ],
+    "tags": ["validation"]
+  },
+  {
+    "id": "conditionalonproperty",
+    "name": "@ConditionalOnProperty",
+    "qualifiedName": "org.springframework.boot.autoconfigure.condition.ConditionalOnProperty",
+    "package": "org.springframework.boot.autoconfigure.condition",
+    "category": "Spring Boot",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "按配置属性条件化装配。",
+    "properties": [
+      {"name": "prefix", "type": "String", "default": "", "description": "前缀。"},
+      {"name": "name", "type": "String", "default": "", "description": "属性名。"},
+      {"name": "havingValue", "type": "String", "default": "", "description": "期望值。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.context.annotation.*;\n\n@Configuration\npublic class Cfg {\n  @Bean\n  @ConditionalOnProperty(prefix=\"feature\", name=\"enabled\", havingValue=\"true\")\n  public String feature() { return \"on\"; }\n}","explanation": "属性驱动装配。"}
+    ],
+    "tags": ["boot","condition"]
+  },
+  {
+    "id": "conditionalonclass",
+    "name": "@ConditionalOnClass",
+    "qualifiedName": "org.springframework.boot.autoconfigure.condition.ConditionalOnClass",
+    "package": "org.springframework.boot.autoconfigure.condition",
+    "category": "Spring Boot",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "当类存在时装配。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.context.annotation.*;\n\n@Configuration\npublic class Cfg {\n  @Bean\n  @ConditionalOnClass(name=\"java.sql.Driver\")\n  public String jdbc() { return \"ok\"; }\n}","explanation": "按类条件。"}
+    ],
+    "tags": ["boot","condition"]
+  },
+  {
+    "id": "conditionalonmissingbean",
+    "name": "@ConditionalOnMissingBean",
+    "qualifiedName": "org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean",
+    "package": "org.springframework.boot.autoconfigure.condition",
+    "category": "Spring Boot",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "当容器缺少指定 Bean 时装配。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.context.annotation.*;\n\n@Configuration\npublic class Cfg {\n  @Bean\n  @ConditionalOnMissingBean(name=\"format\")\n  public java.text.SimpleDateFormat fmt() { return new java.text.SimpleDateFormat(\"yyyy-MM-dd\"); }\n}","explanation": "缺失时提供默认。"}
+    ],
+    "tags": ["boot","condition"]
+  },
+  {
+    "id": "enableconfigurationproperties",
+    "name": "@EnableConfigurationProperties",
+    "qualifiedName": "org.springframework.boot.context.properties.EnableConfigurationProperties",
+    "package": "org.springframework.boot.context.properties",
+    "category": "Spring Boot",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "启用 @ConfigurationProperties 绑定。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.springframework.boot.context.properties.*;\nimport org.springframework.context.annotation.*;\n\n@Configuration\n@EnableConfigurationProperties(AppProps.class)\npublic class PropsCfg {}\n", "explanation": "开启属性绑定。"}
+    ],
+    "tags": ["boot","properties"]
+  },
+  {
+    "id": "override",
+    "name": "@Override",
+    "qualifiedName": "java.lang.Override",
+    "package": "java.lang",
+    "category": "JDK",
+    "retention": "SOURCE",
+    "targets": ["METHOD"],
+    "documented": false,
+    "inherited": false,
+    "description": "标记方法重写父类方法。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "class Base { String name(){ return \"base\"; }}\nclass Sub extends Base {\n  @Override String name(){ return \"sub\"; }\n}","explanation": "方法重写。"}
+    ],
+    "tags": ["jdk"]
+  },
+  {
+    "id": "deprecated",
+    "name": "@Deprecated",
+    "qualifiedName": "java.lang.Deprecated",
+    "package": "java.lang",
+    "category": "JDK",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD","FIELD","CONSTRUCTOR"],
+    "documented": true,
+    "inherited": false,
+    "description": "标记 API 已弃用。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "@Deprecated\nclass OldApi {}", "explanation": "提示不推荐使用。"}
+    ],
+    "tags": ["jdk"]
+  },
+  {
+    "id": "suppresswarnings",
+    "name": "@SuppressWarnings",
+    "qualifiedName": "java.lang.SuppressWarnings",
+    "package": "java.lang",
+    "category": "JDK",
+    "retention": "SOURCE",
+    "targets": ["TYPE","FIELD","METHOD","PARAMETER","CONSTRUCTOR","LOCAL_VARIABLE"],
+    "documented": false,
+    "inherited": false,
+    "description": "抑制编译器警告。",
+    "properties": [
+      {"name": "value", "type": "String[]", "default": "", "description": "警告类别。"}
+    ],
+    "examples": [
+      {"language": "java","code": "@SuppressWarnings(\"unchecked\")\nvoid f(){ java.util.List list = new java.util.ArrayList(); }", "explanation": "忽略未检查警告。"}
+    ],
+    "tags": ["jdk"]
+  },
+  {
+    "id": "functionalinterface",
+    "name": "@FunctionalInterface",
+    "qualifiedName": "java.lang.FunctionalInterface",
+    "package": "java.lang",
+    "category": "JDK",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明函数式接口。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "@FunctionalInterface\ninterface Op { int apply(int a,int b); }", "explanation": "单抽象方法接口。"}
+    ],
+    "tags": ["jdk"]
+  },
+  {
+    "id": "safevarargs",
+    "name": "@SafeVarargs",
+    "qualifiedName": "java.lang.SafeVarargs",
+    "package": "java.lang",
+    "category": "JDK",
+    "retention": "SOURCE",
+    "targets": ["CONSTRUCTOR","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明泛型可变参数使用安全。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "@SafeVarargs\nstatic <T> void addAll(java.util.List<T> list, T... items) { }", "explanation": "可变参数安全。"}
+    ],
+    "tags": ["jdk"]
+  },
+  {
+    "id": "retention",
+    "name": "@Retention",
+    "qualifiedName": "java.lang.annotation.Retention",
+    "package": "java.lang.annotation",
+    "category": "JDK",
+    "retention": "RUNTIME",
+    "targets": ["ANNOTATION_TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "指定注解的保留策略。",
+    "properties": [
+      {"name": "value", "type": "RetentionPolicy", "default": "", "description": "保留策略。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import java.lang.annotation.*;\n\n@Retention(RetentionPolicy.RUNTIME)\n@interface Demo {}", "explanation": "自定义注解保留到运行期。"}
+    ],
+    "tags": ["jdk","meta"]
+  },
+  {
+    "id": "target",
+    "name": "@Target",
+    "qualifiedName": "java.lang.annotation.Target",
+    "package": "java.lang.annotation",
+    "category": "JDK",
+    "retention": "RUNTIME",
+    "targets": ["ANNOTATION_TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "指定注解的作用目标。",
+    "properties": [
+      {"name": "value", "type": "ElementType[]", "default": "", "description": "目标类型集合。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import java.lang.annotation.*;\n\n@Target({ElementType.TYPE, ElementType.METHOD})\n@interface Demo {}", "explanation": "限定注解可用于类或方法。"}
+    ],
+    "tags": ["jdk","meta"]
+  },
+  {
+    "id": "documented",
+    "name": "@Documented",
+    "qualifiedName": "java.lang.annotation.Documented",
+    "package": "java.lang.annotation",
+    "category": "JDK",
+    "retention": "RUNTIME",
+    "targets": ["ANNOTATION_TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "标记注解应包含在 Javadoc 中。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import java.lang.annotation.*;\n\n@Documented\n@interface Demo {}", "explanation": "文档化注解。"}
+    ],
+    "tags": ["jdk","meta"]
+  },
+  {
+    "id": "inherited",
+    "name": "@Inherited",
+    "qualifiedName": "java.lang.annotation.Inherited",
+    "package": "java.lang.annotation",
+    "category": "JDK",
+    "retention": "RUNTIME",
+    "targets": ["ANNOTATION_TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "标记注解可被子类继承。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import java.lang.annotation.*;\n\n@Inherited\n@interface Demo {}", "explanation": "元注解含义。"}
+    ],
+    "tags": ["jdk","meta"]
+  },
+  {
+    "id": "mapper",
+    "name": "@Mapper",
+    "qualifiedName": "org.apache.ibatis.annotations.Mapper",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "标记 MyBatis 映射接口。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.apache.ibatis.annotations.Mapper;\n\n@Mapper\npublic interface UserMapper {}", "explanation": "声明映射接口。"}
+    ],
+    "tags": ["mybatis","mapper"]
+  },
+  {
+    "id": "select",
+    "name": "@Select",
+    "qualifiedName": "org.apache.ibatis.annotations.Select",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明查询语句。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Select(\"select * from users where id=#{id}\")\n  User find(Long id);\n}", "explanation": "基本查询。"}
+    ],
+    "tags": ["mybatis","sql"]
+  },
+  {
+    "id": "insert",
+    "name": "@Insert",
+    "qualifiedName": "org.apache.ibatis.annotations.Insert",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明插入语句。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Insert(\"insert into users(name) values(#{name})\")\n  int create(String name);\n}", "explanation": "插入数据。"}
+    ],
+    "tags": ["mybatis","sql"]
+  },
+  {
+    "id": "update",
+    "name": "@Update",
+    "qualifiedName": "org.apache.ibatis.annotations.Update",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明更新语句。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Update(\"update users set name=#{name} where id=#{id}\")\n  int update(Long id, String name);\n}", "explanation": "更新数据。"}
+    ],
+    "tags": ["mybatis","sql"]
+  },
+  {
+    "id": "delete",
+    "name": "@Delete",
+    "qualifiedName": "org.apache.ibatis.annotations.Delete",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明删除语句。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Delete(\"delete from users where id=#{id}\")\n  int delete(Long id);\n}", "explanation": "删除数据。"}
+    ],
+    "tags": ["mybatis","sql"]
+  },
+  {
+    "id": "results",
+    "name": "@Results",
+    "qualifiedName": "org.apache.ibatis.annotations.Results",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明结果映射集合。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Select(\"select id, username from users where id=#{id}\")\n  @Results({ @Result(property=\"id\", column=\"id\"), @Result(property=\"name\", column=\"username\") })\n  User find(Long id);\n}", "explanation": "结果映射。"}
+    ],
+    "tags": ["mybatis","mapping"]
+  },
+  {
+    "id": "result",
+    "name": "@Result",
+    "qualifiedName": "org.apache.ibatis.annotations.Result",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["ANNOTATION_TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "单个结果字段映射。",
+    "properties": [
+      {"name": "property", "type": "String", "default": "", "description": "属性名。"},
+      {"name": "column", "type": "String", "default": "", "description": "列名。"}
+    ],
+    "examples": [
+      {"language": "java","code": "// 与 @Results 结合使用", "explanation": "用于结果集合。"}
+    ],
+    "tags": ["mybatis","mapping"]
+  },
+  {
+    "id": "param",
+    "name": "@Param",
+    "qualifiedName": "org.apache.ibatis.annotations.Param",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "命名方法参数用于 SQL 模板。",
+    "properties": [
+      {"name": "value", "type": "String", "default": "", "description": "参数别名。"}
+    ],
+    "examples": [
+      {"language": "java","code": "import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Select(\"select * from users where id=#{id}\")\n  User find(@Param(\"id\") Long id);\n}", "explanation": "命名参数。"}
+    ],
+    "tags": ["mybatis","param"]
+  },
+  {
+    "id": "options",
+    "name": "@Options",
+    "qualifiedName": "org.apache.ibatis.annotations.Options",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "配置语句选项（如 useGeneratedKeys）。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Insert(\"insert into users(name) values(#{name})\")\n  @Options(useGeneratedKeys=true, keyProperty=\"id\")\n  int create(String name);\n}", "explanation": "使用生成主键。"}
+    ],
+    "tags": ["mybatis","sql"]
+  },
+  {
+    "id": "one",
+    "name": "@One",
+    "qualifiedName": "org.apache.ibatis.annotations.One",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["ANNOTATION_TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "一对一关联映射。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "// 与 @Result 结合使用", "explanation": "一对一关联。"}
+    ],
+    "tags": ["mybatis","relation"]
+  },
+  {
+    "id": "many",
+    "name": "@Many",
+    "qualifiedName": "org.apache.ibatis.annotations.Many",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["ANNOTATION_TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "一对多关联映射。",
+    "properties": [],
+    "examples": [
+      {"language": "java","code": "// 与 @Result 结合使用", "explanation": "一对多关联。"}
+    ],
+    "tags": ["mybatis","relation"]
+  }
+]

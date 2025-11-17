@@ -1,0 +1,279 @@
+[
+  {
+    "id": "component",
+    "name": "@Component",
+    "qualifiedName": "org.springframework.stereotype.Component",
+    "package": "org.springframework.stereotype",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "泛化的组件标识，被容器扫描并注册。",
+    "properties": [
+      {"name":"value","type":"String","default":"","description":"Bean 名称，默认为类名首字母小写。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.stereotype.Component;\n\n@Component\npublic class MailSender {\n  public void send(String to){\n  }\n}","explanation":"定义一个可注入的组件。"}
+    ],
+    "tags": ["core","stereotype"]
+  },
+  {
+    "id": "service",
+    "name": "@Service",
+    "qualifiedName": "org.springframework.stereotype.Service",
+    "package": "org.springframework.stereotype",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "服务层组件标识。",
+    "properties": [
+      {"name":"value","type":"String","default":"","description":"Bean 名称，默认为类名首字母小写。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.stereotype.Service;\n\n@Service\npublic class CalcService {\n  public int add(int a,int b){\n    return a+b;\n  }\n}","explanation":"声明服务组件。"}
+    ],
+    "tags": ["core","stereotype"]
+  },
+  {
+    "id": "repository",
+    "name": "@Repository",
+    "qualifiedName": "org.springframework.stereotype.Repository",
+    "package": "org.springframework.stereotype",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "持久层组件标识，并转换底层异常为 Spring 一致异常。",
+    "properties": [
+      {"name":"value","type":"String","default":"","description":"Bean 名称，默认为类名首字母小写。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.stereotype.Repository;\n\n@Repository\npublic class UserRepository {\n}\n","explanation":"声明仓储组件。"}
+    ],
+    "tags": ["core","stereotype"]
+  },
+  {
+    "id": "configuration",
+    "name": "@Configuration",
+    "qualifiedName": "org.springframework.context.annotation.Configuration",
+    "package": "org.springframework.context.annotation",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明配置类，包含 @Bean 方法。",
+    "properties": [
+      {"name":"value","type":"String","default":"","description":"配置类名称。"},
+      {"name":"proxyBeanMethods","type":"boolean","default":"true","description":"是否代理 @Bean 方法以支持单例语义。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.context.annotation.*;\n\n@Configuration\npublic class AppConfig {\n  @Bean\n  public String appName(){\n    return \"demo\";\n  }\n}","explanation":"配置类中定义 Bean。"}
+    ],
+    "tags": ["core","config"]
+  },
+  {
+    "id": "bean",
+    "name": "@Bean",
+    "qualifiedName": "org.springframework.context.annotation.Bean",
+    "package": "org.springframework.context.annotation",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "在配置类中声明一个 Bean。",
+    "properties": [
+      {"name":"name","type":"String[]","default":"","description":"Bean 名称（可多个别名）。"},
+      {"name":"value","type":"String[]","default":"","description":"name 的别名。"},
+      {"name":"initMethod","type":"String","default":"","description":"初始化方法名。"},
+      {"name":"destroyMethod","type":"String","default":"(inferred)","description":"销毁方法名，默认推断 close/shutdown。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.context.annotation.*;\nimport javax.sql.DataSource;\nimport com.zaxxer.hikari.HikariDataSource;\n\n@Configuration\npublic class DataConfig {\n  @Bean(name={\"dataSource\", \"ds\"}, destroyMethod=\"close\")\n  public DataSource dataSource(){\n    HikariDataSource ds = new HikariDataSource();\n    ds.setJdbcUrl(\"jdbc:mysql://localhost:3306/db\");\n    return ds;\n  }\n}\n","explanation":"定义 DataSource Bean，配置多个名称和销毁方法。"}
+    ],
+    "tags": ["core","bean"]
+  },
+  {
+    "id": "autowired",
+    "name": "@Autowired",
+    "qualifiedName": "org.springframework.beans.factory.annotation.Autowired",
+    "package": "org.springframework.beans.factory.annotation",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD","CONSTRUCTOR"],
+    "documented": true,
+    "inherited": false,
+    "description": "按类型自动注入依赖，可用于字段、方法或构造器。",
+    "properties": [
+      {"name":"required","type":"boolean","default":"true","description":"是否必须注入，false 时找不到 Bean 不报错。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.stereotype.Service;\n\n@Service\npublic class UserService {\n  private final UserRepository userRepository;\n  private EmailService emailService;\n  \n  @Autowired\n  public UserService(UserRepository userRepository){\n    this.userRepository = userRepository;\n  }\n  \n  @Autowired(required=false)\n  public void setEmailService(EmailService emailService){\n    this.emailService = emailService;\n  }\n}\n","explanation":"构造器注入（推荐）和可选的 Setter 注入。"}
+    ],
+    "tags": ["core","di"]
+  },
+  {
+    "id": "qualifier",
+    "name": "@Qualifier",
+    "qualifiedName": "org.springframework.beans.factory.annotation.Qualifier",
+    "package": "org.springframework.beans.factory.annotation",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","PARAMETER","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "在多 Bean 情况下按名称限定注入。",
+    "properties": [
+      {"name":"value","type":"String","default":"","description":"Bean 名称。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.beans.factory.annotation.*;\n\npublic class NotifyService {\n  @Autowired\n  public NotifyService(@Qualifier(\"mailSender\") MailSender sender){\n  }\n}","explanation":"限定注入 Bean。"}
+    ],
+    "tags": ["core","di"]
+  },
+  {
+    "id": "primary",
+    "name": "@Primary",
+    "qualifiedName": "org.springframework.context.annotation.Primary",
+    "package": "org.springframework.context.annotation",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "设定首选 Bean，当存在多个候选时优先注入。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.springframework.context.annotation.*;\n\n@Configuration\npublic class Cfg {\n  @Bean\n  @Primary\n  public MailSender fast(){\n    return new MailSender();\n  }\n}","explanation":"首选 Bean。"}
+    ],
+    "tags": ["core","bean"]
+  },
+  {
+    "id": "lazy",
+    "name": "@Lazy",
+    "qualifiedName": "org.springframework.context.annotation.Lazy",
+    "package": "org.springframework.context.annotation",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "延迟初始化 Bean。",
+    "properties": [
+      {"name":"value","type":"boolean","default":"true","description":"是否懒加载。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.context.annotation.*;\n\n@Configuration\npublic class Cfg {\n  @Bean\n  @Lazy\n  public MailSender slow(){\n    return new MailSender();\n  }\n}","explanation":"懒加载示例。"}
+    ],
+    "tags": ["core","bean"]
+  },
+  {
+    "id": "value",
+    "name": "@Value",
+    "qualifiedName": "org.springframework.beans.factory.annotation.Value",
+    "package": "org.springframework.beans.factory.annotation",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","PARAMETER","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "注入配置或表达式的值。",
+    "properties": [
+      {"name":"value","type":"String","default":"","description":"SpEL 或占位符。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.beans.factory.annotation.Value;\nimport org.springframework.stereotype.Component;\n\n@Component\npublic class Banner {\n  @Value(\"${app.name:demo}\")\n  private String name;\n}","explanation":"读取配置值。"}
+    ],
+    "tags": ["core","config"]
+  },
+  {
+    "id": "transactional",
+    "name": "@Transactional",
+    "qualifiedName": "org.springframework.transaction.annotation.Transactional",
+    "package": "org.springframework.transaction.annotation",
+    "category": "Data",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明事务边界，支持传播行为与隔离级别配置。",
+    "properties": [
+      {"name":"propagation","type":"Propagation","default":"REQUIRED","description":"事务传播行为。"},
+      {"name":"isolation","type":"Isolation","default":"DEFAULT","description":"事务隔离级别。"},
+      {"name":"timeout","type":"int","default":"-1","description":"超时时间（秒）。"},
+      {"name":"readOnly","type":"boolean","default":"false","description":"是否只读事务。"},
+      {"name":"rollbackFor","type":"Class<? extends Throwable>[]","default":"","description":"需要回滚的异常类型。"},
+      {"name":"noRollbackFor","type":"Class<? extends Throwable>[]","default":"","description":"不回滚的异常类型。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.transaction.annotation.Transactional;\nimport org.springframework.transaction.annotation.Propagation;\nimport org.springframework.stereotype.Service;\n\n@Service\npublic class OrderService {\n  @Transactional(\n    propagation=Propagation.REQUIRED,\n    timeout=30,\n    rollbackFor=Exception.class\n  )\n  public void createOrder(Order order){\n    // 业务逻辑\n  }\n  \n  @Transactional(readOnly=true)\n  public Order findById(Long id){\n    return null;\n  }\n}\n","explanation":"写操作使用完整事务配置，读操作使用只读事务优化。"}
+    ],
+    "tags": ["data","tx"]
+  },
+  {
+    "id": "componentscan",
+    "name": "@ComponentScan",
+    "qualifiedName": "org.springframework.context.annotation.ComponentScan",
+    "package": "org.springframework.context.annotation",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "配置组件扫描包路径。",
+    "properties": [
+      {"name":"value","type":"String[]","default":"","description":"basePackages 的别名。"},
+      {"name":"basePackages","type":"String[]","default":"","description":"要扫描的包路径。"},
+      {"name":"basePackageClasses","type":"Class<?>[]","default":"","description":"指定类所在包作为扫描路径。"},
+      {"name":"includeFilters","type":"Filter[]","default":"","description":"包含过滤器。"},
+      {"name":"excludeFilters","type":"Filter[]","default":"","description":"排除过滤器。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Controller;\n\n@Configuration\n@ComponentScan(\n  basePackages={\"com.example.service\", \"com.example.repository\"},\n  excludeFilters=@ComponentScan.Filter(\n    type=FilterType.ANNOTATION, \n    classes=Controller.class\n  )\n)\npublic class AppConfig {\n}\n","explanation":"扫描多个包，排除 @Controller 注解的类。"}
+    ],
+    "tags": ["core","config"]
+  },
+  {
+    "id": "import",
+    "name": "@Import",
+    "qualifiedName": "org.springframework.context.annotation.Import",
+    "package": "org.springframework.context.annotation",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "导入额外的配置类或 Bean 定义。",
+    "properties": [
+      {"name":"value","type":"Class<?>[]","default":"","description":"导入的配置或选择器。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.context.annotation.*;\n\n@Configuration\n@Import(AppConfig.class)\npublic class RootCfg {\n}\n","explanation":"聚合多个配置。"}
+    ],
+    "tags": ["core","config"]
+  },
+  {
+    "id": "profile",
+    "name": "@Profile",
+    "qualifiedName": "org.springframework.context.annotation.Profile",
+    "package": "org.springframework.context.annotation",
+    "category": "Spring Core",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明 Bean 在指定环境才生效。",
+    "properties": [
+      {"name":"value","type":"String[]","default":"","description":"环境名称。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.springframework.context.annotation.*;\n\n@Configuration\npublic class EnvCfg {\n  @Bean\n  @Profile(\"dev\")\n  String devBean(){\n    return \"dev\";\n  }\n}\n","explanation":"仅在 dev 环境注册。"}
+    ],
+    "tags": ["core","env"]
+  }
+]

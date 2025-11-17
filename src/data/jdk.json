@@ -1,0 +1,320 @@
+[
+  {
+    "id": "override",
+    "name": "@Override",
+    "qualifiedName": "java.lang.Override",
+    "package": "java.lang",
+    "category": "JDK",
+    "retention": "SOURCE",
+    "targets": ["METHOD"],
+    "documented": false,
+    "inherited": false,
+    "description": "标记方法重写父类方法。",
+    "properties": [],
+    "examples": [
+      {
+        "language": "java",
+        "code": "class Base {\n  String name(){\n    return \"base\";\n  }\n}\n\nclass Sub extends Base {\n  @Override\n  String name(){\n    return \"sub\";\n  }\n}",
+        "explanation": "方法重写。"
+      }
+    ],
+    "tags": ["jdk"]
+  },
+  {
+    "id": "deprecated",
+    "name": "@Deprecated",
+    "qualifiedName": "java.lang.Deprecated",
+    "package": "java.lang",
+    "category": "JDK",
+    "retention": "RUNTIME",
+    "targets": ["TYPE","METHOD","FIELD","CONSTRUCTOR"],
+    "documented": true,
+    "inherited": false,
+    "description": "标记 API 已弃用。",
+    "properties": [],
+    "examples": [
+      {
+        "language": "java",
+        "code": "@Deprecated\nclass OldApi {\n}\n",
+        "explanation": "提示不推荐使用。"
+      }
+    ],
+    "tags": ["jdk"]
+  },
+  {
+    "id": "suppresswarnings",
+    "name": "@SuppressWarnings",
+    "qualifiedName": "java.lang.SuppressWarnings",
+    "package": "java.lang",
+    "category": "JDK",
+    "retention": "SOURCE",
+    "targets": ["TYPE","FIELD","METHOD","PARAMETER","CONSTRUCTOR","LOCAL_VARIABLE"],
+    "documented": false,
+    "inherited": false,
+    "description": "抑制编译器警告。",
+    "properties": [
+      {"name": "value", "type": "String[]", "default": "", "description": "警告类别。"}
+    ],
+    "examples": [
+      {
+        "language": "java",
+        "code": "@SuppressWarnings(\"unchecked\")\nvoid f(){\n  java.util.List list = new java.util.ArrayList();\n}\n",
+        "explanation": "忽略未检查警告。"
+      }
+    ],
+    "tags": ["jdk"]
+  },
+  {
+    "id": "functionalinterface",
+    "name": "@FunctionalInterface",
+    "qualifiedName": "java.lang.FunctionalInterface",
+    "package": "java.lang",
+    "category": "JDK",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明函数式接口。",
+    "properties": [],
+    "examples": [
+      {
+        "language": "java",
+        "code": "@FunctionalInterface\ninterface Op {\n  int apply(int a, int b);\n}\n",
+        "explanation": "单抽象方法接口。"
+      }
+    ],
+    "tags": ["jdk"]
+  },
+  {
+    "id": "safevarargs",
+    "name": "@SafeVarargs",
+    "qualifiedName": "java.lang.SafeVarargs",
+    "package": "java.lang",
+    "category": "JDK",
+    "retention": "SOURCE",
+    "targets": ["CONSTRUCTOR","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明泛型可变参数使用安全。",
+    "properties": [],
+    "examples": [
+      {
+        "language": "java",
+        "code": "@SafeVarargs\nstatic <T> void addAll(java.util.List<T> list, T... items) {\n}\n",
+        "explanation": "可变参数安全。"
+      }
+    ],
+    "tags": ["jdk"]
+  },
+  {
+    "id": "retention",
+    "name": "@Retention",
+    "qualifiedName": "java.lang.annotation.Retention",
+    "package": "java.lang.annotation",
+    "category": "JDK",
+    "retention": "RUNTIME",
+    "targets": ["ANNOTATION_TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "指定注解的保留策略。",
+    "properties": [
+      {"name": "value", "type": "RetentionPolicy", "default": "", "description": "保留策略。"}
+    ],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import java.lang.annotation.*;\n\n@Retention(RetentionPolicy.RUNTIME)\n@interface Demo {\n}\n",
+        "explanation": "自定义注解保留到运行期。"
+      }
+    ],
+    "tags": ["jdk","meta"]
+  },
+  {
+    "id": "target",
+    "name": "@Target",
+    "qualifiedName": "java.lang.annotation.Target",
+    "package": "java.lang.annotation",
+    "category": "JDK",
+    "retention": "RUNTIME",
+    "targets": ["ANNOTATION_TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "指定注解的作用目标。",
+    "properties": [
+      {"name": "value", "type": "ElementType[]", "default": "", "description": "目标类型集合。"}
+    ],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import java.lang.annotation.*;\n\n@Target({ElementType.TYPE, ElementType.METHOD})\n@interface Demo {\n}\n",
+        "explanation": "限定注解可用于类或方法。"
+      }
+    ],
+    "tags": ["jdk","meta"]
+  },
+  {
+    "id": "documented",
+    "name": "@Documented",
+    "qualifiedName": "java.lang.annotation.Documented",
+    "package": "java.lang.annotation",
+    "category": "JDK",
+    "retention": "RUNTIME",
+    "targets": ["ANNOTATION_TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "标记注解应包含在 Javadoc 中。",
+    "properties": [],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import java.lang.annotation.*;\n\n@Documented\n@interface Demo {\n}\n",
+        "explanation": "文档化注解。"
+      }
+    ],
+    "tags": ["jdk","meta"]
+  },
+  {
+    "id": "inherited",
+    "name": "@Inherited",
+    "qualifiedName": "java.lang.annotation.Inherited",
+    "package": "java.lang.annotation",
+    "category": "JDK",
+    "retention": "RUNTIME",
+    "targets": ["ANNOTATION_TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "标记注解可被子类继承。",
+    "properties": [],
+    "examples": [
+      {
+        "language": "java",
+        "code": "import java.lang.annotation.*;\n\n@Inherited\n@interface Demo {\n}\n",
+        "explanation": "元注解含义。"
+      }
+    ],
+    "tags": ["jdk","meta"]
+  },
+  {
+    "id": "resource",
+    "name": "@Resource",
+    "qualifiedName": "jakarta.annotation.Resource",
+    "package": "jakarta.annotation",
+    "category": "JDK",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD","TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "JSR-250：按名称或类型注入资源。",
+    "properties": [
+      {"name":"name","type":"String","default":"","description":"资源名称。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import jakarta.annotation.Resource;\n\nclass Service {\n  @Resource(name=\"ds\")\n  javax.sql.DataSource dataSource;\n}\n","explanation":"基于名称注入。"}
+    ],
+    "tags": ["jdk","jsr-250","injection"]
+  },
+  {
+    "id": "postconstruct",
+    "name": "@PostConstruct",
+    "qualifiedName": "jakarta.annotation.PostConstruct",
+    "package": "jakarta.annotation",
+    "category": "JDK",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "JSR-250：构造完成后回调。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import jakarta.annotation.PostConstruct;\n\nclass Bean {\n  @PostConstruct\n  void init(){\n    System.out.println(\"ready\");\n  }\n}\n","explanation":"初始化钩子。"}
+    ],
+    "tags": ["jdk","jsr-250","lifecycle"]
+  },
+  {
+    "id": "predestroy",
+    "name": "@PreDestroy",
+    "qualifiedName": "jakarta.annotation.PreDestroy",
+    "package": "jakarta.annotation",
+    "category": "JDK",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "JSR-250：销毁前回调。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import jakarta.annotation.PreDestroy;\n\nclass Bean {\n  @PreDestroy\n  void cleanup(){\n    System.out.println(\"cleanup\");\n  }\n}\n","explanation":"销毁钩子。"}
+    ],
+    "tags": ["jdk","jsr-250","lifecycle"]
+  },
+  {
+    "id": "generated",
+    "name": "@Generated",
+    "qualifiedName": "jakarta.annotation.Generated",
+    "package": "jakarta.annotation",
+    "category": "JDK",
+    "retention": "SOURCE",
+    "targets": ["TYPE","METHOD","FIELD","CONSTRUCTOR","PACKAGE"],
+    "documented": true,
+    "inherited": false,
+    "description": "JSR-250：标记由工具生成的代码。",
+    "properties": [
+      {"name":"value","type":"String[]","default":"","description":"生成器名称。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import jakarta.annotation.Generated;\n\n@Generated(\"codegen\")\nclass Auto {\n}\n","explanation":"代码生成标识。"}
+    ],
+    "tags": ["jdk","jsr-250"]
+  },
+  {
+    "id": "nonnull",
+    "name": "@Nonnull",
+    "qualifiedName": "javax.annotation.Nonnull",
+    "package": "javax.annotation",
+    "category": "JDK",
+    "retention": "CLASS",
+    "targets": ["FIELD","METHOD","PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "JSR-305：声明非空约束（静态分析）。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import javax.annotation.Nonnull;\n\nclass Svc {\n  String echo(@Nonnull String s){\n    return s.toUpperCase();\n  }\n}\n","explanation":"参数不可为 null。"}
+    ],
+    "tags": ["jdk","jsr-305","nullability"]
+  },
+  {
+    "id": "nullable",
+    "name": "@Nullable",
+    "qualifiedName": "javax.annotation.Nullable",
+    "package": "javax.annotation",
+    "category": "JDK",
+    "retention": "CLASS",
+    "targets": ["FIELD","METHOD","PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "JSR-305：声明可空。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import javax.annotation.Nullable;\n\nclass Svc {\n  @Nullable\n  String find(String id){\n    return null;\n  }\n}\n","explanation":"返回值可为 null。"}
+    ],
+    "tags": ["jdk","jsr-305","nullability"]
+  },
+  {
+    "id": "checkfornull",
+    "name": "@CheckForNull",
+    "qualifiedName": "javax.annotation.CheckForNull",
+    "package": "javax.annotation",
+    "category": "JDK",
+    "retention": "CLASS",
+    "targets": ["METHOD","FIELD","PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "JSR-305：调用方需进行 null 检查。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import javax.annotation.CheckForNull;\n\nclass Svc {\n  @CheckForNull\n  String maybe(String s){\n    return s.length() > 0 ? s : null;\n  }\n}\n","explanation":"提示需要检查返回值。"}
+    ],
+    "tags": ["jdk","jsr-305","nullability"]
+  }
+]

@@ -1,0 +1,469 @@
+[
+  {
+    "id": "mapper",
+    "name": "@Mapper",
+    "qualifiedName": "org.apache.ibatis.annotations.Mapper",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "标记 MyBatis 映射接口。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.Mapper;\n\n@Mapper\npublic interface UserMapper {\n}\n","explanation":"声明映射接口。"}
+    ],
+    "tags": ["mybatis","mapper"]
+  },
+  {
+    "id": "select",
+    "name": "@Select",
+    "qualifiedName": "org.apache.ibatis.annotations.Select",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明查询语句。",
+    "properties": [
+      {"name":"value","type":"String[]","default":"","description":"SQL 语句数组，多条语句会拼接。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Select(\"select * from users where id=#{id}\")\n  User find(Long id);\n}\n","explanation":"基本查询。"}
+    ],
+    "tags": ["mybatis","sql"]
+  },
+  {
+    "id": "insert",
+    "name": "@Insert",
+    "qualifiedName": "org.apache.ibatis.annotations.Insert",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明插入语句。",
+    "properties": [
+      {"name":"value","type":"String[]","default":"","description":"SQL 语句数组，多条语句会拼接。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Insert(\"insert into users(name) values(#{name})\")\n  int create(String name);\n}\n","explanation":"插入数据。"}
+    ],
+    "tags": ["mybatis","sql"]
+  },
+  {
+    "id": "update",
+    "name": "@Update",
+    "qualifiedName": "org.apache.ibatis.annotations.Update",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明更新语句。",
+    "properties": [
+      {"name":"value","type":"String[]","default":"","description":"SQL 语句数组，多条语句会拼接。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Update(\"update users set name=#{name} where id=#{id}\")\n  int update(Long id, String name);\n}\n","explanation":"更新数据。"}
+    ],
+    "tags": ["mybatis","sql"]
+  },
+  {
+    "id": "delete",
+    "name": "@Delete",
+    "qualifiedName": "org.apache.ibatis.annotations.Delete",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明删除语句。",
+    "properties": [
+      {"name":"value","type":"String[]","default":"","description":"SQL 语句数组，多条语句会拼接。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Delete(\"delete from users where id=#{id}\")\n  int delete(Long id);\n}\n","explanation":"删除数据。"}
+    ],
+    "tags": ["mybatis","sql"]
+  },
+  {
+    "id": "results",
+    "name": "@Results",
+    "qualifiedName": "org.apache.ibatis.annotations.Results",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明结果映射集合。",
+    "properties": [
+      {"name":"id","type":"String","default":"","description":"结果映射的唯一标识，可被 @ResultMap 引用。"},
+      {"name":"value","type":"Result[]","default":"","description":"@Result 数组，定义各字段映射规则。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Select(\"select id, username from users where id=#{id}\")\n  @Results({\n    @Result(property=\"id\", column=\"id\"),\n    @Result(property=\"name\", column=\"username\")\n  })\n  User find(Long id);\n}\n","explanation":"结果映射。"}
+    ],
+    "tags": ["mybatis","mapping"]
+  },
+  {
+    "id": "result",
+    "name": "@Result",
+    "qualifiedName": "org.apache.ibatis.annotations.Result",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["ANNOTATION_TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "单个结果字段映射。",
+    "properties": [
+      {"name":"property","type":"String","default":"","description":"Java 对象属性名。"},
+      {"name":"column","type":"String","default":"","description":"数据库列名。"},
+      {"name":"javaType","type":"Class<?>","default":"void.class","description":"Java 属性类型。"},
+      {"name":"jdbcType","type":"JdbcType","default":"UNDEFINED","description":"JDBC 类型。"},
+      {"name":"id","type":"boolean","default":"false","description":"是否为主键字段。"},
+      {"name":"one","type":"One","default":"","description":"一对一关联，配合 @One 使用。"},
+      {"name":"many","type":"Many","default":"","description":"一对多关联，配合 @Many 使用。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Select(\"select id, username, email from users where id=#{id}\")\n  @Results({\n    @Result(property=\"id\", column=\"id\", id=true),\n    @Result(property=\"name\", column=\"username\"),\n    @Result(property=\"email\", column=\"email\", jdbcType=JdbcType.VARCHAR)\n  })\n  User findById(Long id);\n}\n","explanation":"字段映射示例，包括主键标记和类型指定。"}
+    ],
+    "tags": ["mybatis","mapping"]
+  },
+  {
+    "id": "param",
+    "name": "@Param",
+    "qualifiedName": "org.apache.ibatis.annotations.Param",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["PARAMETER"],
+    "documented": true,
+    "inherited": false,
+    "description": "命名方法参数用于 SQL 模板。",
+    "properties": [
+      {"name":"value","type":"String","default":"","description":"参数别名。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Select(\"select * from users where id=#{id}\")\n  User find(@Param(\"id\") Long id);\n}\n","explanation":"命名参数。"}
+    ],
+    "tags": ["mybatis","param"]
+  },
+  {
+    "id": "options",
+    "name": "@Options",
+    "qualifiedName": "org.apache.ibatis.annotations.Options",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "配置语句选项（如 useGeneratedKeys）。",
+    "properties": [
+      {"name":"useGeneratedKeys","type":"boolean","default":"false","description":"是否使用 JDBC 的 getGeneratedKeys 获取自增主键。"},
+      {"name":"keyProperty","type":"String","default":"","description":"主键属性名。"},
+      {"name":"keyColumn","type":"String","default":"","description":"主键列名。"},
+      {"name":"flushCache","type":"boolean","default":"true","description":"是否刷新缓存（INSERT/UPDATE/DELETE 默认 true，SELECT 默认 false）。"},
+      {"name":"timeout","type":"int","default":"-1","description":"超时时间（秒），-1 表示无限制。"},
+      {"name":"statementType","type":"StatementType","default":"PREPARED","description":"语句类型：STATEMENT/PREPARED/CALLABLE。"},
+      {"name":"resultSetType","type":"ResultSetType","default":"DEFAULT","description":"结果集类型：FORWARD_ONLY/SCROLL_INSENSITIVE/SCROLL_SENSITIVE/DEFAULT。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Insert(\"insert into users(name) values(#{name})\")\n  @Options(useGeneratedKeys=true, keyProperty=\"id\")\n  int create(String name);\n}\n","explanation":"使用生成主键。"}
+    ],
+    "tags": ["mybatis","sql"]
+  },
+  {
+    "id": "one",
+    "name": "@One",
+    "qualifiedName": "org.apache.ibatis.annotations.One",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["ANNOTATION_TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "一对一关联映射。",
+    "properties": [
+      {"name":"select","type":"String","default":"","description":"关联查询的映射方法全限定名。"},
+      {"name":"fetchType","type":"FetchType","default":"DEFAULT","description":"加载策略：LAZY/EAGER/DEFAULT。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\npublic interface OrderMapper {\n  @Select(\"select id, user_id, total from orders where id=#{id}\")\n  @Results({\n    @Result(property=\"id\", column=\"id\", id=true),\n    @Result(property=\"user\", column=\"user_id\", \n            one=@One(select=\"com.example.UserMapper.findById\", \n                     fetchType=FetchType.LAZY))\n  })\n  Order findById(Long id);\n}\n","explanation":"一对一关联查询，懒加载用户信息。"}
+    ],
+    "tags": ["mybatis","relation"]
+  },
+  {
+    "id": "many",
+    "name": "@Many",
+    "qualifiedName": "org.apache.ibatis.annotations.Many",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["ANNOTATION_TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "一对多关联映射。",
+    "properties": [
+      {"name":"select","type":"String","default":"","description":"关联查询的映射方法全限定名。"},
+      {"name":"fetchType","type":"FetchType","default":"DEFAULT","description":"加载策略：LAZY/EAGER/DEFAULT。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\nimport java.util.List;\n\npublic interface UserMapper {\n  @Select(\"select id, username from users where id=#{id}\")\n  @Results({\n    @Result(property=\"id\", column=\"id\", id=true),\n    @Result(property=\"name\", column=\"username\"),\n    @Result(property=\"orders\", column=\"id\",\n            many=@Many(select=\"com.example.OrderMapper.findByUserId\",\n                       fetchType=FetchType.LAZY))\n  })\n  User findById(Long id);\n}\n","explanation":"一对多关联查询，懒加载订单列表。"}
+    ],
+    "tags": ["mybatis","relation"]
+  },
+  {
+    "id": "cachenamespace",
+    "name": "@CacheNamespace",
+    "qualifiedName": "org.apache.ibatis.annotations.CacheNamespace",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "为命名空间启用二级缓存。",
+    "properties": [
+      {"name":"implementation","type":"Class<? extends Cache>","default":"PerpetualCache.class","description":"缓存实现类。"},
+      {"name":"eviction","type":"Class<? extends Cache>","default":"LruCache.class","description":"缓存淘汰策略（LRU/FIFO/SOFT/WEAK）。"},
+      {"name":"flushInterval","type":"long","default":"0","description":"刷新间隔（毫秒），0 表示不自动刷新。"},
+      {"name":"size","type":"int","default":"1024","description":"缓存对象数量上限。"},
+      {"name":"readWrite","type":"boolean","default":"true","description":"是否读写缓存（false 为只读）。"},
+      {"name":"blocking","type":"boolean","default":"false","description":"是否阻塞缓存。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\nimport org.apache.ibatis.cache.impl.PerpetualCache;\n\n@CacheNamespace(\n  implementation=PerpetualCache.class,\n  eviction=org.apache.ibatis.cache.decorators.LruCache.class,\n  flushInterval=60000,\n  size=512,\n  readWrite=true,\n  blocking=false\n)\npublic interface UserMapper {\n  @Select(\"select * from users where id=#{id}\")\n  User findById(Long id);\n}\n","explanation":"启用二级缓存，配置 LRU 淘汰、60秒刷新、512个对象容量。"}
+    ],
+    "tags": ["mybatis","cache"]
+  },
+  {
+    "id": "cachenamespaceref",
+    "name": "@CacheNamespaceRef",
+    "qualifiedName": "org.apache.ibatis.annotations.CacheNamespaceRef",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "引用另一个命名空间的缓存配置。",
+    "properties": [
+      {"name":"value","type":"Class<?>","default":"","description":"要引用的 Mapper 接口类。"},
+      {"name":"name","type":"String","default":"","description":"要引用的命名空间名称（与 value 二选一）。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\n@CacheNamespaceRef(UserMapper.class)\npublic interface OrderMapper {\n}\n","explanation":"复用 UserMapper 的缓存配置。"}
+    ],
+    "tags": ["mybatis","cache"]
+  },
+  {
+    "id": "selectprovider",
+    "name": "@SelectProvider",
+    "qualifiedName": "org.apache.ibatis.annotations.SelectProvider",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "通过提供者类动态生成 SELECT 语句。",
+    "properties": [
+      {"name":"type","type":"Class<?>","default":"","description":"提供者类。"},
+      {"name":"method","type":"String","default":"","description":"提供 SQL 的方法名。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\nclass SqlProvider {\n  public String find(){\n    return \"select * from users\";\n  }\n}\n\npublic interface UserMapper {\n  @SelectProvider(type=SqlProvider.class, method=\"find\")\n  java.util.List<User> findAll();\n}\n","explanation":"使用提供者返回 SQL。"}
+    ],
+    "tags": ["mybatis","sql"]
+  },
+  {
+    "id": "insertprovider",
+    "name": "@InsertProvider",
+    "qualifiedName": "org.apache.ibatis.annotations.InsertProvider",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "通过提供者类动态生成 INSERT 语句。",
+    "properties": [
+      {"name":"type","type":"Class<?>","default":"","description":"提供者类。"},
+      {"name":"method","type":"String","default":"","description":"提供 SQL 的方法名。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\nclass SqlProvider {\n  public String insert(){\n    return \"insert into users(name) values(#{name})\";\n  }\n}\n\npublic interface UserMapper {\n  @InsertProvider(type=SqlProvider.class, method=\"insert\")\n  int create(String name);\n}\n","explanation":"动态插入语句。"}
+    ],
+    "tags": ["mybatis","sql"]
+  },
+  {
+    "id": "updateprovider",
+    "name": "@UpdateProvider",
+    "qualifiedName": "org.apache.ibatis.annotations.UpdateProvider",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "通过提供者类动态生成 UPDATE 语句。",
+    "properties": [
+      {"name":"type","type":"Class<?>","default":"","description":"提供者类。"},
+      {"name":"method","type":"String","default":"","description":"提供 SQL 的方法名。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\nclass SqlProvider {\n  public String update(){\n    return \"update users set name=#{name} where id=#{id}\";\n  }\n}\n\npublic interface UserMapper {\n  @UpdateProvider(type=SqlProvider.class, method=\"update\")\n  int update(Long id, String name);\n}\n","explanation":"动态更新语句。"}
+    ],
+    "tags": ["mybatis","sql"]
+  },
+  {
+    "id": "deleteprovider",
+    "name": "@DeleteProvider",
+    "qualifiedName": "org.apache.ibatis.annotations.DeleteProvider",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "通过提供者类动态生成 DELETE 语句。",
+    "properties": [
+      {"name":"type","type":"Class<?>","default":"","description":"提供者类。"},
+      {"name":"method","type":"String","default":"","description":"提供 SQL 的方法名。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\nclass SqlProvider {\n  public String delete(){\n    return \"delete from users where id=#{id}\";\n  }\n}\n\npublic interface UserMapper {\n  @DeleteProvider(type=SqlProvider.class, method=\"delete\")\n  int delete(Long id);\n}\n","explanation":"动态删除语句。"}
+    ],
+    "tags": ["mybatis","sql"]
+  },
+  {
+    "id": "mapkey",
+    "name": "@MapKey",
+    "qualifiedName": "org.apache.ibatis.annotations.MapKey",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "将结果集映射为 Map 并指定键。",
+    "properties": [
+      {"name":"value","type":"String","default":"","description":"作为 Map key 的属性。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\nimport java.util.*;\n\npublic interface UserMapper {\n  @Select(\"select id, username from users\")\n  @MapKey(\"id\")\n  Map<Long, User> map();\n}\n","explanation":"以 id 为键的 Map。"}
+    ],
+    "tags": ["mybatis","mapping"]
+  },
+  {
+    "id": "resultmap",
+    "name": "@ResultMap",
+    "qualifiedName": "org.apache.ibatis.annotations.ResultMap",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "引用已定义的结果映射。",
+    "properties": [
+      {"name":"value","type":"String","default":"","description":"要引用的结果映射 ID（在 @Results 中定义的 id）。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Select(\"select * from users\")\n  @ResultMap(\"userMap\")\n  java.util.List<User> findAll();\n}\n","explanation":"引用命名的结果映射。"}
+    ],
+    "tags": ["mybatis","mapping"]
+  },
+  {
+    "id": "selectkey",
+    "name": "@SelectKey",
+    "qualifiedName": "org.apache.ibatis.annotations.SelectKey",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "在插入前/后选择主键。",
+    "properties": [
+      {"name":"statement","type":"String[]","default":"","description":"执行的 SQL 语句数组。"},
+      {"name":"keyProperty","type":"String","default":"","description":"主键属性名，多个以逗号分隔。"},
+      {"name":"keyColumn","type":"String","default":"","description":"主键列名，多个以逗号分隔。"},
+      {"name":"before","type":"boolean","default":"false","description":"是否在主语句之前执行（true 为前，false 为后）。"},
+      {"name":"resultType","type":"Class<?>","default":"void.class","description":"返回类型。"},
+      {"name":"statementType","type":"StatementType","default":"PREPARED","description":"语句类型：STATEMENT/PREPARED/CALLABLE。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Insert(\"insert into users(name) values(#{name})\")\n  @SelectKey(statement=\"select last_insert_id()\", keyProperty=\"id\", before=false)\n  int create(User u);\n}\n","explanation":"插入后获取自增主键。"}
+    ],
+    "tags": ["mybatis","sql"]
+  },
+  {
+    "id": "constructorargs",
+    "name": "@ConstructorArgs",
+    "qualifiedName": "org.apache.ibatis.annotations.ConstructorArgs",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明构造器参数的映射。",
+    "properties": [
+      {"name":"value","type":"Arg[]","default":"","description":"@Arg 数组，定义各构造器参数映射。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Select(\"select id, username from users where id=#{id}\")\n  @ConstructorArgs({\n    @Arg(column=\"id\", javaType=Long.class),\n    @Arg(column=\"username\", javaType=String.class)\n  })\n  User find(Long id);\n}\n","explanation":"使用构造器创建对象。"}
+    ],
+    "tags": ["mybatis","resultmap"]
+  },
+  {
+    "id": "arg",
+    "name": "@Arg",
+    "qualifiedName": "org.apache.ibatis.annotations.Arg",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["ANNOTATION_TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明单个构造器参数映射。",
+    "properties": [
+      {"name":"column","type":"String","default":"","description":"数据库列名。"},
+      {"name":"javaType","type":"Class<?>","default":"void.class","description":"Java 类型。"},
+      {"name":"jdbcType","type":"JdbcType","default":"UNDEFINED","description":"JDBC 类型。"},
+      {"name":"id","type":"boolean","default":"false","description":"是否为主键。"},
+      {"name":"select","type":"String","default":"","description":"关联查询的映射方法。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Select(\"select id, username from users where id=#{id}\")\n  @ConstructorArgs({\n    @Arg(column=\"id\", javaType=Long.class, id=true),\n    @Arg(column=\"username\", javaType=String.class)\n  })\n  User findById(Long id);\n}\n\nclass User {\n  private final Long id;\n  private final String name;\n  \n  public User(Long id, String name){\n    this.id = id;\n    this.name = name;\n  }\n}\n","explanation":"通过构造器创建不可变对象，映射列到构造器参数。"}
+    ],
+    "tags": ["mybatis","resultmap"]
+  },
+  {
+    "id": "flush",
+    "name": "@Flush",
+    "qualifiedName": "org.apache.ibatis.annotations.Flush",
+    "package": "org.apache.ibatis.annotations",
+    "category": "MyBatis",
+    "retention": "RUNTIME",
+    "targets": ["METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "刷新本地与二级缓存。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import org.apache.ibatis.annotations.*;\n\npublic interface UserMapper {\n  @Flush\n  void flushCaches();\n}\n","explanation":"显式刷新缓存。"}
+    ],
+    "tags": ["mybatis","cache"]
+  }
+]

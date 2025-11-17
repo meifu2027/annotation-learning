@@ -1,0 +1,317 @@
+[
+  {
+    "id": "entity",
+    "name": "@Entity",
+    "qualifiedName": "jakarta.persistence.Entity",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明 JPA 实体。",
+    "properties": [
+      {"name":"name","type":"String","default":"","description":"实体名称，默认为类名。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\n\n@Entity\npublic class User {\n  @Id\n  private Long id;\n}\n","explanation":"最小实体示例。"}
+    ],
+    "tags": ["jpa","entity"]
+  },
+  {
+    "id": "id",
+    "name": "@Id",
+    "qualifiedName": "jakarta.persistence.Id",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明主键字段。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\n\n@Entity\npublic class User {\n  @Id\n  private Long id;\n}\n","explanation":"主键声明。"}
+    ],
+    "tags": ["jpa","id"]
+  },
+  {
+    "id": "generatedvalue",
+    "name": "@GeneratedValue",
+    "qualifiedName": "jakarta.persistence.GeneratedValue",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "主键生成策略。",
+    "properties": [
+      {"name":"strategy","type":"GenerationType","default":"AUTO","description":"生成策略：AUTO/IDENTITY/SEQUENCE/TABLE。"},
+      {"name":"generator","type":"String","default":"","description":"生成器名称。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\n\n@Entity\npublic class User {\n  @Id\n  @GeneratedValue\n  private Long id;\n}\n","explanation":"自增主键。"}
+    ],
+    "tags": ["jpa","id"]
+  },
+  {
+    "id": "column",
+    "name": "@Column",
+    "qualifiedName": "jakarta.persistence.Column",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "列定义。",
+    "properties": [
+      {"name":"name","type":"String","default":"","description":"列名。"},
+      {"name":"nullable","type":"boolean","default":"true","description":"是否允许 NULL。"},
+      {"name":"length","type":"int","default":"255","description":"字符串列长度。"},
+      {"name":"unique","type":"boolean","default":"false","description":"是否唯一。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\n\n@Entity\npublic class User {\n  @Id\n  private Long id;\n\n  @Column(name=\"username\")\n  private String name;\n}\n","explanation":"定义列名。"}
+    ],
+    "tags": ["jpa","column"]
+  },
+  {
+    "id": "table",
+    "name": "@Table",
+    "qualifiedName": "jakarta.persistence.Table",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "表定义。",
+    "properties": [
+      {"name":"name","type":"String","default":"","description":"表名。"},
+      {"name":"schema","type":"String","default":"","description":"数据库 schema。"},
+      {"name":"catalog","type":"String","default":"","description":"数据库 catalog。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\n\n@Entity\n@Table(name=\"users\")\npublic class User {\n  @Id\n  private Long id;\n}\n","explanation":"定义表名。"}
+    ],
+    "tags": ["jpa","table"]
+  },
+  {
+    "id": "manytoone",
+    "name": "@ManyToOne",
+    "qualifiedName": "jakarta.persistence.ManyToOne",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "多对一关系。",
+    "properties": [
+      {"name":"fetch","type":"FetchType","default":"EAGER","description":"加载策略：EAGER/LAZY。"},
+      {"name":"cascade","type":"CascadeType[]","default":"","description":"级联操作类型。"},
+      {"name":"optional","type":"boolean","default":"true","description":"关联对象是否可选。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\n\n@Entity\npublic class Order {\n  @Id\n  private Long id;\n\n  @ManyToOne\n  private User user;\n}\n","explanation":"定义关系。"}
+    ],
+    "tags": ["jpa","relation"]
+  },
+  {
+    "id": "onetomany",
+    "name": "@OneToMany",
+    "qualifiedName": "jakarta.persistence.OneToMany",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "一对多关系。",
+    "properties": [
+      {"name":"fetch","type":"FetchType","default":"LAZY","description":"加载策略：EAGER/LAZY。"},
+      {"name":"cascade","type":"CascadeType[]","default":"","description":"级联操作类型。"},
+      {"name":"mappedBy","type":"String","default":"","description":"关系维护方字段名。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\nimport java.util.*;\n\n@Entity\npublic class User {\n  @Id\n  private Long id;\n\n  @OneToMany\n  private List<Order> orders;\n}\n","explanation":"定义关系。"}
+    ],
+    "tags": ["jpa","relation"]
+  },
+  {
+    "id": "joincolumn",
+    "name": "@JoinColumn",
+    "qualifiedName": "jakarta.persistence.JoinColumn",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "外键列定义。",
+    "properties": [
+      {"name":"name","type":"String","default":"","description":"列名。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\n\n@Entity\npublic class Order {\n  @Id\n  private Long id;\n\n  @ManyToOne\n  @JoinColumn(name=\"user_id\")\n  private User user;\n}\n","explanation":"指定外键列。"}
+    ],
+    "tags": ["jpa","relation"]
+  },
+  {
+    "id": "embeddable",
+    "name": "@Embeddable",
+    "qualifiedName": "jakarta.persistence.Embeddable",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "可嵌入类型声明。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\n\n@Embeddable\npublic class Address {\n  private String city;\n}\n","explanation":"嵌入值对象。"}
+    ],
+    "tags": ["jpa","embedded"]
+  },
+  {
+    "id": "embedded",
+    "name": "@Embedded",
+    "qualifiedName": "jakarta.persistence.Embedded",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "嵌入值对象字段。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\n\n@Entity\npublic class User {\n  @Id\n  private Long id;\n\n  @Embedded\n  private Address address;\n}\n","explanation":"嵌入对象。"}
+    ],
+    "tags": ["jpa","embedded"]
+  },
+  {
+    "id": "onetoone",
+    "name": "@OneToOne",
+    "qualifiedName": "jakarta.persistence.OneToOne",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "一对一关系。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\n\n@Entity\npublic class UserDetail {\n  @Id\n  private Long id;\n}\n\n@Entity\npublic class User {\n  @Id\n  private Long id;\n  @OneToOne\n  private UserDetail detail;\n}\n","explanation":"定义一对一。"}
+    ],
+    "tags": ["jpa","relation"]
+  },
+  {
+    "id": "manytomany",
+    "name": "@ManyToMany",
+    "qualifiedName": "jakarta.persistence.ManyToMany",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "多对多关系。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\nimport java.util.*;\n\n@Entity\npublic class Role {\n  @Id\n  private Long id;\n}\n\n@Entity\npublic class User {\n  @Id\n  private Long id;\n  @ManyToMany\n  private Set<Role> roles;\n}\n","explanation":"定义多对多。"}
+    ],
+    "tags": ["jpa","relation"]
+  },
+  {
+    "id": "jointable",
+    "name": "@JoinTable",
+    "qualifiedName": "jakarta.persistence.JoinTable",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "中间表定义（多对多/一对多）。",
+    "properties": [
+      {"name":"name","type":"String","default":"","description":"表名。"}
+    ],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\nimport java.util.*;\n\n@Entity\npublic class User {\n  @Id\n  private Long id;\n  @ManyToMany\n  @JoinTable(name=\"user_roles\")\n  private Set<Role> roles;\n}\n","explanation":"指定中间表。"}
+    ],
+    "tags": ["jpa","relation"]
+  },
+  {
+    "id": "enumerated",
+    "name": "@Enumerated",
+    "qualifiedName": "jakarta.persistence.Enumerated",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "枚举映射策略。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\n\nenum Status {\n  ACTIVE, INACTIVE;\n}\n\n@Entity\npublic class User {\n  @Id\n  private Long id;\n  @Enumerated\n  private Status status;\n}\n","explanation":"枚举字段映射。"}
+    ],
+    "tags": ["jpa","column"]
+  },
+  {
+    "id": "temporal",
+    "name": "@Temporal",
+    "qualifiedName": "jakarta.persistence.Temporal",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "日期时间映射策略（旧 Date/Calendar）。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\nimport java.util.Date;\n\n@Entity\npublic class User {\n  @Id\n  private Long id;\n  @Temporal(TemporalType.TIMESTAMP)\n  private Date createdAt;\n}\n","explanation":"指定时间类型。"}
+    ],
+    "tags": ["jpa","column"]
+  },
+  {
+    "id": "lob",
+    "name": "@Lob",
+    "qualifiedName": "jakarta.persistence.Lob",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["FIELD","METHOD"],
+    "documented": true,
+    "inherited": false,
+    "description": "大字段映射（BLOB/CLOB）。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\n\n@Entity\npublic class Doc {\n  @Id\n  private Long id;\n  @Lob\n  private String content;\n}\n","explanation":"映射大文本。"}
+    ],
+    "tags": ["jpa","column"]
+  },
+  {
+    "id": "mappedsuperclass",
+    "name": "@MappedSuperclass",
+    "qualifiedName": "jakarta.persistence.MappedSuperclass",
+    "package": "jakarta.persistence",
+    "category": "JPA",
+    "retention": "RUNTIME",
+    "targets": ["TYPE"],
+    "documented": true,
+    "inherited": false,
+    "description": "声明映射超类（自身不作为实体）。",
+    "properties": [],
+    "examples": [
+      {"language":"java","code":"import jakarta.persistence.*;\n\n@MappedSuperclass\nabstract class Base {\n  @Id\n  protected Long id;\n}\n\n@Entity\npublic class User extends Base {\n}\n","explanation":"公共映射字段抽取。"}
+    ],
+    "tags": ["jpa","inherit"]
+  }
+]
